@@ -266,7 +266,7 @@ Object.assign(T.uk,{"authorHeadline":"Вікторія Сідней — авто
 const requestedLang=new URLSearchParams(location.search).get("lang");
 let savedLang;
 try{savedLang=localStorage.getItem("vs-lang")}catch{}
-let lang=["uk","en"].includes(requestedLang)?requestedLang:["uk","en"].includes(savedLang)?savedLang:"en";
+let lang=["uk","en"].includes(savedLang)?savedLang:["uk","en"].includes(requestedLang)?requestedLang:"en";
 const b=document.getElementById("lang");
 function setLang(l){
   lang=l;
@@ -294,13 +294,13 @@ function setLang(l){
   b.title=l==="en"?"Перемкнути на українську":"Switch to English";
   b.setAttribute("aria-label",b.title);
   document.querySelectorAll("[data-author-page]").forEach(a=>{const p=a.dataset.authorPage;a.href="/"+l+"/"+(p==="index.html"?"":p.replace(/^\//,""))});
-  if(!location.pathname.match(/^\/(uk|en)(?:\/|$)/)){const languageUrl=new URL(location.href);languageUrl.searchParams.set("lang",l);history.replaceState(null,"",languageUrl);}
+  if(!location.pathname.match(/^\/(uk|en)(?:\/|$)/)){const languageUrl=new URL(location.href);if(languageUrl.searchParams.has("lang")){languageUrl.searchParams.delete("lang");history.replaceState(null,"",languageUrl);}}
   try{localStorage.setItem("vs-lang",l)}catch{}
 }
-b.onclick=()=>{const next=lang==="en"?"uk":"en";location.href="/"+next+"/"};
+b.onclick=()=>{const next=lang==="en"?"uk":"en";try{localStorage.setItem("vs-lang",next)}catch{}location.href="/"+next+"/"};
 setLang(lang);
 document.querySelectorAll("[data-collection-lang]").forEach(button=>{
-  button.addEventListener("click",()=>{location.href="/"+button.dataset.collectionLang+"/#books";});
+  button.addEventListener("click",()=>{const next=button.dataset.collectionLang;try{localStorage.setItem("vs-lang",next)}catch{}location.href="/"+next+"/#books";});
 });
 
 const head=document.getElementById("head");
