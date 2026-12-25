@@ -3,7 +3,7 @@ const wrap=document.querySelector('.planet-wrap'),canvas=document.getElementById
 if(!wrap||!canvas||!button)return;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches, visible=true, gpu=false, raf=0, last=0, angle=0, gl, program, uni, size=0;
 function active(){return !paused&&visible&&!document.hidden;}
-function update(){wrap.classList.toggle('is-paused',!active());wrap.dataset.motion=paused?'off':'on';button.textContent=paused?'Відновити обертання':'Призупинити обертання';button.hidden=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(gpu){render();if(active())raf=requestAnimationFrame(tick);}}
+function update(){wrap.classList.toggle('is-paused',!active());wrap.dataset.motion=paused?'off':'on';button.textContent=document.documentElement.lang.toLowerCase().startsWith('en')?(paused?'Resume rotation':'Pause rotation'):(paused?'Відновити обертання':'Призупинити обертання');button.hidden=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(gpu){render();if(active())raf=requestAnimationFrame(tick);}}
 button.addEventListener('click',()=>{paused=!paused;update()});
 reduced.addEventListener('change',()=>{paused=reduced.matches;update()});
 document.addEventListener('visibilitychange',update);
