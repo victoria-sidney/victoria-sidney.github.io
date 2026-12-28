@@ -1,0 +1,10 @@
+html[lang=en] body{--cc-berry:#e63777;--cc-sage:#16a7a4;--cc-cream:#fff1dc;background:#fff0df}
+html[lang=en] .book-hero{background:linear-gradient(116deg,#ffead3 62%,#7bdad4 62%)}
+html[lang=en] .cc-book{aspect-ratio:1433/2047}
+html[lang=en] .cc-room{background:#16a7a4}
+html[lang=en] .cc-room[data-light=night]{background:#336769}
+html[lang=en] .cc-feature{background:#ffd28d}
+html[lang=en] .cc-studio{background:#a2e0d9;box-shadow:0 8px 0 #147f7c}
+html[lang=en] .cc-finale{background:#fff1d5}
+html[lang=en] .cc-room-wall{opacity:.56}
+html[lang=en] .cc-button[aria-pressed=true],html[lang=en] .cc-sample[aria-pressed=true]{background:#167b7c}
