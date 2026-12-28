@@ -1286,8 +1286,9 @@ function boot(){
       setIntroEnded();
     }else setIntroEnded();
     rafToken=requestAnimationFrame(loop);
+    if(parent!==window)parent.postMessage("sky-villa-ready","*");
   }catch(e){
-    console.error(e);setIntroEnded();$('#shell').hidden=true;$('#fatal').hidden=false;cancelAnimationFrame(rafToken);return;
+    console.error(e);setIntroEnded();$('#shell').hidden=true;$('#fatal').hidden=false;cancelAnimationFrame(rafToken);if(parent!==window)parent.postMessage('sky-villa-unavailable','*');return;
   }
   $('#intro').addEventListener('animationend',e=>{if(e.target===$('#intro'))setIntroEnded();});
   $('#skip').addEventListener('click',setIntroEnded);

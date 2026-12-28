@@ -95,3 +95,31 @@ html.sky-paused .sky-scene *,html.sky-paused .sky-scene *:before,html.sky-paused
 .sky-reel-grid figure:not(:first-child) img{aspect-ratio:4/3;height:100%;min-height:0;object-fit:cover}
 .sky-reel-grid figure:last-child img{object-position:50% 25%}
 @media(max-width:760px){.sky-reel-grid{grid-template-columns:1fr}.sky-reel-grid figure:first-child{grid-column:auto}.sky-reel-grid figure:first-child img{aspect-ratio:16/9}}
+/* Revision: clean replacements and live villa, separate the ice landscape from the architecture. */
+#story .portrait:has(.sky-new-portrait){background:radial-gradient(ellipse at 50% 38%,#124752 0%,#071820 45%,#03080d 82%);overflow:hidden}
+#story .portrait .sky-new-portrait{object-fit:contain;width:100%;aspect-ratio:3/4;display:block;padding:12px 0 0}
+#worlds .world-grid .sky-world-photo,#worlds .world-grid .sky-world-visual{height:auto;aspect-ratio:16/10;display:block;width:100%;object-fit:cover}
+.sky-world-visual{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#255270,#040914 75%);isolation:isolate}
+#worlds .world-grid .sky-world-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
+#worlds .world-grid .sky-world-visual .sky-world-planets{opacity:.68;transform:scale(1.08)}
+#worlds .world-grid .sky-world-visual .sky-world-city{filter:drop-shadow(0 0 10px #80dfff77);animation:sky-hover 9s ease-in-out infinite}
+.sky-villa.sky-villa-live{display:block;padding:clamp(30px,6vw,80px) var(--pad);background:radial-gradient(ellipse at 70% 70%,#11728055,#040a10 70%)}
+.sky-villa-heading{position:relative;max-width:1000px;padding-bottom:24px;z-index:2}
+.sky-villa-heading h2{margin:10px 0;font-size:clamp(40px,5.5vw,80px)}
+.sky-villa-heading p{color:#a9d8e5}
+.sky-live-viewport{position:relative;isolation:isolate;aspect-ratio:16/9;width:100%;min-height:400px;overflow:hidden;background:#02080f;border:1px solid #75efff80;box-shadow:0 0 35px #1ec7d936}
+.sky-villa-still{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.sky-live-viewport iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s ease}
+.sky-live-viewport.is-ready iframe{opacity:1}
+.sky-live-viewport.is-ready .sky-live-status,.sky-live-viewport.is-ready .sky-villa-still{visibility:hidden}
+.sky-live-status{position:absolute;bottom:0;left:0;right:0;padding:18px;background:#040a12de;color:#d2f7ff;text-align:center;pointer-events:none}
+.sky-villa-controls{position:relative;display:flex;justify-content:flex-end;margin-top:12px;z-index:3}
+.sky-orbital-landscape{min-height:clamp(500px,55vw,840px);position:relative;display:flex;align-items:flex-end;background:radial-gradient(ellipse at 45% 35%,#103743,#03060a 70%);overflow:hidden}
+.sky-orbital-system{position:absolute;right:-4%;top:0;width:80%;height:85%;object-fit:contain;opacity:.92;animation:sky-hover 13s ease-in-out infinite}
+.sky-orbital-river{position:absolute;bottom:-7%;left:0;width:64%;height:98%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 0 20px #37e8ff66)}
+.sky-orbital-glimmer{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 27% 80%,#36d8f02e,transparent 40%);animation:sky-halo 7s ease-in-out infinite}
+.sky-orbital-landscape .sky-copy{margin-left:auto;max-width:600px;padding-bottom:45px;z-index:3;background:linear-gradient(90deg,transparent,#02070cbb)}
+.sky-new-reels .sky-reel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sky-new-reels .sky-reel-grid figure:first-child{grid-column:auto}
+.sky-new-reels .sky-reel-grid figure img{aspect-ratio:4/3!important;object-position:center 38%}
+@media(max-width:760px){.sky-live-viewport{aspect-ratio:4/5;min-height:510px}.sky-villa-still{object-fit:contain}.sky-orbital-system{width:145%;right:-36%;top:1%;height:69%}.sky-orbital-river{width:95%;height:77%;bottom:0}.sky-orbital-landscape .sky-copy{padding:20px 24px 40px;width:100%;background:linear-gradient(0deg,#03070de8,transparent)}.sky-new-reels .sky-reel-grid{grid-template-columns:1fr}}
