@@ -127,6 +127,7 @@ section{padding:clamp(75px,10vw,145px) clamp(18px,5vw,72px)}.ivory{background:va
 </style>
 <link rel="stylesheet" href="/assets/atmosphere.css?v=20261005d">
 <script src="/assets/atmosphere.js?v=20261016a" defer></script>
+<link rel="stylesheet" href="/assets/collections/book-menu.css?v=1">
 </head>
 <body>
 <header id="head">
@@ -140,7 +141,7 @@ section{padding:clamp(75px,10vw,145px) clamp(18px,5vw,72px)}.ivory{background:va
       <a href="https://www.amazon.com/author/victoriasidney" target="_blank" rel="noopener" aria-label="Amazon Author"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.7 15.7 10.4 8h3.2l2.8 7.7m-6-.9h3.3"></path><path d="M5 18.4c3.3 1.8 7.2 2.3 11.3 1.5 1.2-.2 2.2-.6 3.2-1.1"></path><path d="m17.1 19.1 2.5-.4-.8 2.2"></path></svg></a>
     </div>
   </div>
-  <nav class="nav"><a href="#books" data-t="books">Books</a><a href="#worlds" data-t="worlds">Worlds</a><a href="#about" data-t="about">About the Author</a><a href="#watch" data-t="watch">Watch</a><button class="lang" id="lang" type="button">УКР / ENG</button></nav>
+  <nav class="nav"><details class="book-menu"><summary data-t="books">Books</summary><div class="menu-list"><div data-hub-lang="uk" hidden><a href="/uk/collections/ukrainian-books-on-amazon.html">Усі книги українською</a><a href="/uk/collections/ukrainian-graphic-novels.html">Українські графічні романи</a><a href="/uk/collections/science-fiction-ai.html">Фантастика та ШІ</a><a href="/uk/collections/vampire-gothic-novels.html">Вампірські романи</a><a href="/uk/collections/creative-books-coloring.html">Творчість і розмальовки</a><a class="mobile-extra" href="/uk/book-worlds.html">Світи</a><a class="mobile-extra" href="/uk/about-author.html">Про авторку</a><a class="mobile-extra" href="#watch">Відео та саундтреки</a><a href="/en/collections/books-in-english.html">English books</a></div><div data-hub-lang="en"><a href="/en/collections/books-in-english.html">All English books</a><a href="/en/collections/graphic-novels-for-adults.html">Graphic novels & mysteries</a><a href="/en/collections/science-fiction-ai-books.html">Science fiction & AI</a><a href="/en/collections/gothic-vampire-romance.html">Gothic vampire romance</a><a href="/en/collections/creative-activity-books.html">Creative & coloring books</a><a class="mobile-extra" href="/en/book-worlds.html">Worlds</a><a class="mobile-extra" href="/en/about-author.html">About the Author</a><a class="mobile-extra" href="#watch">Watch & listen</a><a href="/uk/collections/ukrainian-books-on-amazon.html">Українські книги</a></div></div></details><a href="/en/book-worlds.html" data-author-page="book-worlds.html" data-t="worlds">Worlds</a><a href="/en/about-author.html" data-author-page="about-author.html" data-t="about">About the Author</a><a href="#watch" data-t="watch">Watch</a><button class="lang" id="lang" type="button">УКР / ENG</button></nav>
 </header>
 
 <main id="top">
@@ -292,6 +293,7 @@ function setLang(l){
   setMeta('meta[name="twitter:description"]',{name:"twitter:description",content:seoDescription});
   document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;if(T[l][k])e.textContent=T[l][k]});
   document.querySelectorAll("[data-book-lang]").forEach(e=>{e.hidden=e.dataset.bookLang!==l});
+  document.querySelectorAll("[data-hub-lang]").forEach(e=>{e.hidden=e.dataset.hubLang!==l});
   document.querySelectorAll("[data-collection-lang]").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset.collectionLang===l)));
   b.textContent="УКР / ENG";
   b.title=l==="en"?"Перемкнути на українську":"Switch to English";
@@ -302,6 +304,7 @@ function setLang(l){
 }
 b.onclick=()=>{const next=lang==="en"?"uk":"en";try{localStorage.setItem("vs-lang",next)}catch{}location.href="/"+next+"/"};
 setLang(lang);
+const collectionMenu=document.querySelector(".book-menu"); if(collectionMenu){document.addEventListener("click",e=>{if(collectionMenu.open&&!collectionMenu.contains(e.target))collectionMenu.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&collectionMenu.open){collectionMenu.open=false;collectionMenu.querySelector("summary").focus()}});collectionMenu.addEventListener("click",e=>{if(e.target.closest("a"))collectionMenu.open=false})}
 document.querySelectorAll("[data-collection-lang]").forEach(button=>{
   button.addEventListener("click",()=>{
     const next=button.dataset.collectionLang;try{localStorage.setItem("vs-lang",next)}catch{}if(pathLang&&next!==pathLang){location.href="/"+next+"/#books";return;} setLang(next);
