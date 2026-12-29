@@ -89,14 +89,14 @@ function setPremiereMedia(b,play=false,preserveOpening=false){
   premierePlay.querySelector('.ticket-icon').textContent=b.dataset.kind==='playlist'?'▤':'▶';
  }
  premiere.querySelector('.outside').href=b.dataset.href;
- $('.premiere-choice').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.media===premiereMedia)));
+ $$('.premiere-choice').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.media===premiereMedia)));
  if(play)startScreen(premierePlay);
 }
 function selectPremiere(k,play=false,preserveOpening=false){
  const hall=document.getElementById('hall-'+k);if(!hall)return;
  const source=[...hall.querySelectorAll('.tickets .film-ticket')];if(!source.length)return;
  premiereWorld=k;
- $('[data-premiere-world]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.premiereWorld===k)));
+ $$('[data-premiere-world]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.premiereWorld===k)));
  premiereChoices.replaceChildren();
  source.forEach(b=>{
   const c=document.createElement('button');c.type='button';c.className='premiere-choice';
@@ -107,7 +107,7 @@ function selectPremiere(k,play=false,preserveOpening=false){
  });
  setPremiereMedia(premiereChoices.firstElementChild,play,preserveOpening);
 }
-$('[data-premiere-world]').forEach(b=>b.addEventListener('click',()=>selectPremiere(b.dataset.premiereWorld,true)));
+$$('[data-premiere-world]').forEach(b=>b.addEventListener('click',()=>selectPremiere(b.dataset.premiereWorld,true)));
 selectPremiere('skywater',false,true);
 
 </script></body></html>
