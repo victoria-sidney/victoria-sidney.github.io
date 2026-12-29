@@ -63,3 +63,9 @@ https://victoria-sidney.github.io/uk/about-author.html
 https://victoria-sidney.github.io/en/about-author.html
 https://victoria-sidney.github.io/uk/contact.html
 https://victoria-sidney.github.io/en/contact.html
+https://victoria-sidney.github.io/uk/cinema.html
+https://victoria-sidney.github.io/en/cinema.html
+https://victoria-sidney.github.io/uk/soundtracks.html
+https://victoria-sidney.github.io/en/soundtracks.html
+https://victoria-sidney.github.io/uk/interactive-space.html
+https://victoria-sidney.github.io/en/interactive-space.html
