@@ -27,3 +27,4 @@
 
 /* Keep desktop text navigation usable at browser zoom / narrower laptop widths. */
 @media (min-width:721px) and (max-width:1200px) and (hover:hover){#head .nav{gap:14px}#head .nav-panel{gap:14px}#head .nav-panel>.nav-item,#head .menu-section summary{font-size:11px;letter-spacing:.10em}}
+@media (max-width:720px), (max-width:1000px) and (hover:none) and (pointer:coarse){#head .nav>.lang{order:-1}#head .nav-toggle{order:1}}
