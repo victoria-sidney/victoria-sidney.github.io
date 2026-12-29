@@ -124,7 +124,7 @@ section{padding:clamp(75px,10vw,145px) clamp(18px,5vw,72px)}.ivory{background:va
 </style>
 <link rel="stylesheet" href="assets/atmosphere.css?v=20261005d">
 <script src="assets/atmosphere.js?v=20261016a" defer></script>
-<link rel="stylesheet" href="/assets/collections/book-menu.css?v=2">
+<link rel="stylesheet" href="/assets/collections/book-menu.css?v=3">
 </head>
 <body>
 <header id="head">
@@ -301,7 +301,7 @@ function setLang(l){
 }
 b.onclick=()=>{const next=lang==="en"?"uk":"en";try{localStorage.setItem("vs-lang",next)}catch{}location.href="/"+next+"/"};
 setLang(lang);
-const navRoot=document.querySelector("#head .nav"),navToggle=navRoot.querySelector(".nav-toggle"),navSections=[...navRoot.querySelectorAll(".menu-section")];const closeNav=()=>{navRoot.removeAttribute("data-open");navToggle.setAttribute("aria-expanded","false");navToggle.setAttribute("aria-label",document.documentElement.lang==="uk"?"Відкрити меню":"Open menu");navSections.forEach(n=>n.open=false)};navToggle.addEventListener("click",()=>{if(navRoot.hasAttribute("data-open")){closeNav();return}navRoot.setAttribute("data-open","");navToggle.setAttribute("aria-expanded","true");navToggle.setAttribute("aria-label",document.documentElement.lang==="uk"?"Закрити меню":"Close menu")});navSections.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)navSections.forEach(n=>{if(n!==d)n.open=false})}));navRoot.addEventListener("click",e=>{if(e.target.closest("a"))closeNav()});document.addEventListener("click",e=>{if(!navRoot.contains(e.target))closeNav()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const active=navSections.find(n=>n.open);if(active){active.open=false;active.querySelector("summary").focus()}else if(navRoot.hasAttribute("data-open")){closeNav();navToggle.focus()}}});matchMedia("(max-width:1240px)").addEventListener("change",closeNav);
+const navRoot=document.querySelector("#head .nav"),navToggle=navRoot.querySelector(".nav-toggle"),navSections=[...navRoot.querySelectorAll(".menu-section")];const closeNav=()=>{navRoot.removeAttribute("data-open");navToggle.setAttribute("aria-expanded","false");navToggle.setAttribute("aria-label",document.documentElement.lang==="uk"?"Відкрити меню":"Open menu");navSections.forEach(n=>n.open=false)};navToggle.addEventListener("click",()=>{if(navRoot.hasAttribute("data-open")){closeNav();return}navRoot.setAttribute("data-open","");navToggle.setAttribute("aria-expanded","true");navToggle.setAttribute("aria-label",document.documentElement.lang==="uk"?"Закрити меню":"Close menu")});navSections.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)navSections.forEach(n=>{if(n!==d)n.open=false})}));navRoot.addEventListener("click",e=>{if(e.target.closest("a"))closeNav()});document.addEventListener("click",e=>{if(!navRoot.contains(e.target))closeNav()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const active=navSections.find(n=>n.open);if(active){active.open=false;active.querySelector("summary").focus()}else if(navRoot.hasAttribute("data-open")){closeNav();navToggle.focus()}}});matchMedia("(max-width:720px), (max-width:1000px) and (hover:none) and (pointer:coarse)").addEventListener("change",closeNav);
 document.querySelectorAll("[data-collection-lang]").forEach(button=>{
   button.addEventListener("click",()=>{const next=button.dataset.collectionLang;try{localStorage.setItem("vs-lang",next)}catch{}location.href="/"+next+"/#books";});
 });
