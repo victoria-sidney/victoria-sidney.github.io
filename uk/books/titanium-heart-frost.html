@@ -30,11 +30,16 @@
 <link rel="preload" as="image" href="/assets/project-frost/couple.webp">
 <link rel="stylesheet" href="/assets/project-frost/frost.css?v=1">
 <script src="/assets/project-frost/frost.js?v=1" defer></script>
-</head>
+<style>/* Explicit home return, scoped to the existing brand area. */
+header .vs-home-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;flex:0 0 auto;min-width:0}
+header .vs-home-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;color:#f8f7f7;background:#11131c40;border:1px solid #ffffff55;border-radius:999px;padding:4px 10px;min-height:24px;font:10px/1.15 Arial,sans-serif;letter-spacing:.055em;text-transform:none;text-decoration:none;transition:color .2s,border-color .2s}
+header .vs-home-link:hover,header .vs-home-link:focus-visible{color:#fff;border-color:#fff;outline-offset:3px}
+@media(max-width:720px){header .vs-home-brand{gap:2px}header .vs-home-link{font-size:10px;padding:3px 8px;min-height:24px}}
+</style></head>
 <body>
 <a class="skip" href="#content">Перейти до змісту</a>
 <header class="bar">
- <a class="brand" href="/uk/">VICTORIA SIDNEY<small>АВТОРСЬКІ ВСЕСВІТИ</small></a>
+ <div class="vs-home-brand"><a class="brand" href="/uk/">VICTORIA SIDNEY<small>АВТОРСЬКІ ВСЕСВІТИ</small></a><a class="vs-home-link" href="/uk/">← На головну</a></div>
  <nav aria-label="Навігація"><a class="desktop" href="/uk/#books">Книги</a><a class="desktop" href="#world">Всесвіт</a><a href="#book">Видання</a><a class="locale" href="/en/books/titanium-heart-frost.html" hreflang="en" lang="en">EN ↗</a><button class="motion" type="button" data-motion aria-label="Призупинити або відновити анімацію" aria-pressed="false">Ⅱ Рух</button></nav>
 </header>
 <main id="content">
