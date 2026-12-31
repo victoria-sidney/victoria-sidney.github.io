@@ -58,3 +58,65 @@
 .christmas-page.motion-paused .xmas-props img{animation-play-state:paused}
 @media(max-width:780px){.xmas-hero{min-height:0;background-position:65% center}.xmas-hero .xmas-wrap{width:calc(100% - 34px);grid-template-columns:1fr}.xmas-hero:before{background:linear-gradient(180deg,#190914ed 0%,#170a17be 60%,#09070c69 100%)}.xmas-book{width:min(65%,300px)}.xmas-props{min-height:380px;height:min(100vw,520px)}.xmas-props .xmas-branches{right:-1%;width:64%}.xmas-props .xmas-ornament{width:80%;height:95%;left:0;top:0}.xmas-props .xmas-envelope{width:47%;bottom:0;right:0}.xmas-final-branches{opacity:.23;width:55%}}
 @media(prefers-reduced-motion:reduce){.xmas-props img{animation:none}}
+
+/* Cinematic winter layers — scene art supplied by the author. */
+.xmas-cinema{position:relative;background:linear-gradient(180deg,#110912,#240b19 45%,#100911);overflow:hidden}
+.xmas-cinema-intro{padding:clamp(40px,6vw,76px) 0 30px;text-align:center}
+.xmas-cinema-intro p{max-width:670px;margin:0 auto 12px;color:#e3d6dc}
+.xmas-portal{position:relative;isolation:isolate;min-height:clamp(440px,57vw,820px);max-height:920px;overflow:hidden;background:radial-gradient(ellipse at 35% 26%,#233d4b 0%,#100c1c 26%,#2b0b20 54%,#08070b 84%);--px:0px;--py:0px}
+.xmas-portal:after{content:'';position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(0deg,#100a10 0%,transparent 15%,transparent 89%,#1609128f 100%)}
+.xmas-portal-landscape{position:absolute;inset:0;background:url('/assets/christmas/hero.webp') center bottom/cover no-repeat;mask-image:linear-gradient(0deg,#000 0%,#000 25%,transparent 70%);z-index:0;transform:scale(1.035) translate(calc(var(--px) * .15),calc(var(--py) * .12));transition:transform .25s}
+.xmas-portal-planet{position:absolute;z-index:1;width:clamp(285px,45vw,710px);height:auto;left:16%;top:5%;filter:drop-shadow(0 0 34px #38d9e76b);transform:translate(calc(var(--px) * .25),calc(var(--py) * .15));animation:planet-drift 22s ease-in-out infinite}
+.xmas-portal-lantern{position:absolute;z-index:3;height:94%;width:auto;max-width:49%;object-fit:contain;right:10%;bottom:-17%;filter:drop-shadow(0 15px 20px #000b);transform:translate(calc(var(--px) * .6),calc(var(--py) * .4))}
+.xmas-portal-light{position:absolute;z-index:4;width:76%;height:67%;right:5%;top:14%;transform-origin:100% 0%;transform:rotate(-17deg);pointer-events:none;background:conic-gradient(from 115deg at 80% 12%,transparent 0deg,#fff3 11deg,#fff0 24deg,#eaf8ff25 39deg,transparent 52deg);filter:blur(4px);mix-blend-mode:screen;animation:lampbreath 7s ease-in-out infinite}
+.xmas-portal-window{position:absolute;z-index:5;width:100%;height:100%;inset:0;object-fit:fill;pointer-events:none;filter:drop-shadow(0 9px 12px #0007);transform:scale(1.015) translate(calc(var(--px) * .12),calc(var(--py) * .12))}
+.xmas-portal-letter{position:absolute;z-index:6;left:36%;top:49%;width:clamp(155px,23vw,340px);height:auto;filter:drop-shadow(0 14px 18px #0008);animation:letter-journey 10s ease-in-out infinite;pointer-events:none}
+.xmas-portal canvas.xmas-snow{z-index:7}
+.xmas-cinema .xmas-portal-caption{position:relative;text-align:center;padding:18px 20px 40px;font:italic clamp(18px,2vw,28px)/1.35 var(--serif);color:#e8dce1}
+@keyframes planet-drift{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes lampbreath{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes letter-journey{0%,100%{transform:translate(-11%,4%) rotate(-12deg) scale(.88);opacity:.93}50%{transform:translate(16%,-15%) rotate(8deg) scale(1.06);opacity:1}}
+.xmas-flight{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(480px,48vw,700px);display:flex;align-items:flex-end;background:#100713 url('/assets/christmas/wishes-hd.webp') center 42%/cover no-repeat}
+.xmas-flight:before{content:'';position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(0deg,#0a060ff5 0%,#120812b3 22%,transparent 65%),linear-gradient(90deg,#210a1899,transparent 52%)}
+.xmas-flight .xmas-wrap{z-index:4;padding:0 0 38px;pointer-events:none}
+.xmas-flight .xmas-wrap p{max-width:670px;font-size:17px;color:#f0e9ef}
+.xmas-flight h2{max-width:740px;text-shadow:0 2px 18px #000}
+.xmas-flight-object{position:absolute;z-index:2;top:19%;width:clamp(290px,40vw,650px);height:auto;filter:drop-shadow(0 18px 22px #0009) drop-shadow(0 0 12px #fff2);animation:sleigh-journey 17s linear infinite;will-change:transform;pointer-events:none}
+.xmas-flight-trail{position:absolute;z-index:1;width:clamp(200px,30vw,440px);height:6px;top:40%;background:linear-gradient(to right,transparent,#fff8,#fff);box-shadow:0 0 15px #dcf7ff90;filter:blur(3px);border-radius:50%;animation:trail-journey 17s linear infinite;pointer-events:none}
+.xmas-flight canvas.xmas-snow{z-index:3}
+@keyframes sleigh-journey{0%{left:-45%;transform:translateY(70px) rotate(-7deg) scale(.75)}35%{transform:translateY(-18px) rotate(-5deg) scale(.95)}60%{transform:translateY(-65px) rotate(-9deg) scale(1)}100%{left:105%;transform:translateY(-110px) rotate(-12deg) scale(.75)}}
+@keyframes trail-journey{0%{left:-70%;opacity:0}15%{opacity:.75}80%{opacity:.75}100%{left:81%;opacity:0}}
+.xmas-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.xmas-gallery figure:nth-child(2){grid-column:1/-1;grid-row:2}
+.xmas-gallery figure:first-child{grid-column:1;grid-row:1}.xmas-gallery figure:last-child{grid-column:2;grid-row:1}
+.xmas-gallery img{height:auto;aspect-ratio:auto;object-fit:contain;box-shadow:0 18px 45px #0004}
+.xmas-gallery figure:first-child img,.xmas-gallery figure:last-child img{aspect-ratio:2/3;object-fit:cover;object-position:center}
+.xmas-gallery figure:nth-child(2) img{width:100%;object-fit:contain}
+.xmas-gallery figcaption{font-size:clamp(16px,1.7vw,22px);padding:15px 0}
+.xmas-props .xmas-branches{top:-15%;right:-7%;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 100%)}
+.xmas-card img{height:clamp(190px,20vw,285px)}
+.xmas-card{min-height:400px;background:radial-gradient(ellipse at 50% 25%,#74233f55,#1c0a1466 63%),linear-gradient(150deg,#f8e5e909,#100811)}
+.christmas-page.motion-paused .xmas-portal-planet,.christmas-page.motion-paused .xmas-portal-letter,.christmas-page.motion-paused .xmas-portal-light,.christmas-page.motion-paused .xmas-flight-object,.christmas-page.motion-paused .xmas-flight-trail{animation-play-state:paused}
+@media(max-width:780px){
+ .xmas-portal{min-height:clamp(420px,103vw,650px)}
+ .xmas-portal-window{object-fit:cover;object-position:center}
+ .xmas-portal-planet{width:77vw;left:4%;top:11%}
+ .xmas-portal-lantern{height:84%;right:7%;bottom:-7%}
+ .xmas-portal-letter{width:39vw;left:27%;top:51%}
+ .xmas-portal-light{right:0}
+ .xmas-flight{min-height:510px;background-position:52% center}
+ .xmas-flight-object{width:65vw;top:22%;animation-duration:14s}
+ .xmas-flight-trail{animation-duration:14s}
+ .xmas-flight .xmas-wrap{padding-bottom:20px}
+ .xmas-gallery{grid-template-columns:1fr}
+ .xmas-gallery figure:first-child,.xmas-gallery figure:nth-child(2),.xmas-gallery figure:last-child{grid-column:1;grid-row:auto}
+ .xmas-gallery figure:last-child img,.xmas-gallery figure:first-child img{aspect-ratio:2/3}
+ .xmas-card{min-height:320px}
+}
+@media(prefers-reduced-motion:reduce){.xmas-portal-planet,.xmas-portal-letter,.xmas-portal-light,.xmas-flight-object,.xmas-flight-trail{animation:none;transform:none}.xmas-flight-object{left:24%;top:20%}.xmas-flight-trail{display:none}}
+.xmas-portal .xmas-pause,.xmas-flight .xmas-pause{z-index:10}
+.xmas-flight-object,.xmas-flight-trail{animation-delay:-6s;animation-play-state:paused}
+.xmas-flight.scene-active .xmas-flight-object,.xmas-flight.scene-active .xmas-flight-trail{animation-play-state:running}
+.christmas-page.motion-paused .xmas-flight.scene-active .xmas-flight-object,.christmas-page.motion-paused .xmas-flight.scene-active .xmas-flight-trail{animation-play-state:paused}
+.xmas-portal-lantern{right:17%;bottom:-10%}
+@media(max-width:780px){.xmas-portal-window{object-fit:fill}.xmas-portal-lantern{right:15%;height:81%}}
