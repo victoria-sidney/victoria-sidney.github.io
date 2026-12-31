@@ -1,0 +1,60 @@
+:root{color-scheme:dark;--wine:#510d23;--deep:#130611;--ice:#fff;--muted:#d9cfd5;--silver:#c6bdc3;--aqua:#79e6e0;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body.christmas-page{margin:0;background:#0b080d;color:var(--ice);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}body.christmas-page main{max-width:none;width:100%;padding:0;margin:0}body.christmas-page a{color:inherit}body.christmas-page .page-header{position:relative;z-index:5;background:#160913;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,5vw,78px);gap:12px;border-bottom:1px solid #ffffff26;min-height:64px}
+.christmas-page .brand{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.22em;text-decoration:none}
+.christmas-page .language-toggle{font-size:12px;text-decoration:none;border:1px solid #e6cfd34d;padding:8px 13px;white-space:nowrap}
+.xmas-wrap{width:min(1200px,calc(100% - 48px));margin:auto;position:relative}
+.xmas-hero{position:relative;isolation:isolate;overflow:hidden;min-height:680px;display:grid;align-items:center;background:#120912 url('/assets/christmas/hero.webp') center/cover no-repeat}
+.xmas-hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#170811f7 0%,#230a16dd 36%,#0d081055 76%),linear-gradient(0deg,#0b080d 0%,transparent 30%)}
+.xmas-hero .xmas-wrap{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(240px,.76fr);gap:clamp(22px,5vw,80px);padding:60px 0 80px;align-items:center;z-index:2}
+.xmas-breadcrumb{display:flex;gap:8px;align-items:center;font-size:12px;color:#d7c8ce;margin-bottom:25px}.xmas-breadcrumb a{text-decoration:none}
+.xmas-kicker,.xmas-eyebrow{font:600 11px/1.45 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f3d4dd;margin:0 0 13px}
+.christmas-page h1,.christmas-page h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;text-transform:none;color:#fff;margin:0 0 18px;line-height:1.06}
+.christmas-page h1{font-size:clamp(36px,4.8vw,72px)}.christmas-page h2{font-size:clamp(31px,3.8vw,54px)}
+.xmas-hero .xmas-subtitle{font:italic clamp(21px,2.2vw,32px)/1.3 var(--serif);max-width:600px;color:#fff;margin:22px 0 16px}
+.xmas-hero p:not(.xmas-kicker):not(.xmas-subtitle){max-width:570px;color:#f1e5e9;font-size:16px;margin:0 0 24px}
+.xmas-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.xmas-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 23px;min-height:49px;background:#fff;color:#350b1a!important;border:1px solid #fff;border-radius:3px;text-decoration:none;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.xmas-button:hover,.xmas-button:focus-visible{background:#f4d1df}.xmas-secondary{background:#170b17b3;color:#fff!important;border-color:#fff6}.xmas-secondary:hover{background:#540f2c}
+.xmas-edition{display:block;color:#eedee4;font-size:12px;margin-top:14px}
+.xmas-book-stage{position:relative;display:flex;justify-content:center;perspective:1100px;align-self:center;min-width:0}
+.xmas-book{position:relative;width:min(100%,350px);transform:rotateY(-12deg) rotateZ(1deg);filter:drop-shadow(0 26px 28px #000a);transition:transform .45s;animation:bookfloat 7s ease-in-out infinite}
+.xmas-book img{display:block;width:100%;height:auto;border-radius:3px 5px 5px 3px;box-shadow:inset 0 0 4px #fff}
+.xmas-book:after{content:'';position:absolute;top:1.5%;bottom:1.5%;left:100%;width:13px;transform-origin:left;transform:skewY(15deg);background:repeating-linear-gradient(90deg,#c4babe 0 1px,#f7f3f3 1px 2px);border-radius:0 2px 2px 0}
+@keyframes bookfloat{0%,100%{transform:translateY(0) rotateY(-12deg) rotateZ(1deg)}50%{transform:translateY(-8px) rotateY(-9deg) rotateZ(0deg)}}
+.xmas-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.xmas-pause{position:absolute;bottom:15px;right:18px;z-index:3;color:white;background:#21101bbf;border:1px solid #ffffff50;padding:7px 12px;cursor:pointer;border-radius:2px;font-size:12px}
+.xmas-ribbon{position:relative;border-top:1px solid #fff2;border-bottom:1px solid #fff2;background:linear-gradient(90deg,#230b17,#520e28,#230b17);padding:19px 0}
+.xmas-ribbon .xmas-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.xmas-ribbon span{font:italic clamp(16px,2vw,22px)/1.25 var(--serif);color:white}.xmas-ribbon span+span{border-left:1px solid #fff3}
+.xmas-section{padding:clamp(48px,7vw,100px) 0}.xmas-story{background:radial-gradient(ellipse at 20% 40%,#3d1021 0%,#100912 50%,#0b080d 80%)}
+.xmas-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}.xmas-section p:not(.xmas-eyebrow){color:#e1d5dc;margin:0 0 16px;max-width:70ch}
+.xmas-art{position:relative;min-width:0}.xmas-art img{width:100%;height:auto;display:block;border:1px solid #e3d4d84d;box-shadow:0 18px 60px #0007}
+.xmas-art:after{content:'';pointer-events:none;position:absolute;inset:0;border:1px solid #fff4}
+.xmas-memory{position:relative;background:#130b13 url('/assets/christmas/room.webp') 62% center/cover no-repeat;isolation:isolate;min-height:480px;display:grid;align-items:center}
+.xmas-memory:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#170711f5,#120b16c9 40%,#08090f0d 100%)}
+.xmas-memory .xmas-wrap>div{max-width:550px}.xmas-memory h2{max-width:500px}
+.xmas-tradition{background:radial-gradient(ellipse at 50% 0,#540e27,#1a0a14 52%,#0b080d 100%)}.xmas-tradition .xmas-intro{text-align:center;margin:0 auto 35px;max-width:800px}.xmas-tradition .xmas-intro p{margin-inline:auto}
+.xmas-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.xmas-card{position:relative;padding:26px;border:1px solid #fff3;overflow:hidden;background:linear-gradient(150deg,#ffffff0b,#1b101840);min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.xmas-card img{height:190px;width:100%;object-fit:contain;filter:drop-shadow(0 12px 20px #0009);margin-bottom:14px}.xmas-card h3{color:#fff;font:400 29px/1.15 var(--serif);margin:0 0 8px}
+.xmas-card p{font-size:15px}.xmas-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.xmas-gallery figure{margin:0;min-width:0}.xmas-gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid #fff3}.xmas-gallery figcaption{font:italic 17px/1.4 var(--serif);padding:12px 0;color:#e9d5df}
+.xmas-faq{max-width:850px;margin:auto}.xmas-faq h2{text-align:center;margin-bottom:32px}.xmas-faq details{border-top:1px solid #fff3;padding:18px 8px}.xmas-faq details:last-child{border-bottom:1px solid #fff3}.xmas-faq summary{font:400 20px/1.45 var(--serif);cursor:pointer;color:white}.xmas-faq details p{margin:12px 0 0!important}
+.xmas-final{background:linear-gradient(0deg,#110710,#380c20);text-align:center;border-top:1px solid #fff3}.xmas-final .xmas-wrap{max-width:780px}.xmas-final .xmas-actions{justify-content:center}.xmas-final p{margin-inline:auto!important}.christmas-page footer{background:#0b080d;text-align:center;color:#bbaeb6;font-size:12px;letter-spacing:.2em;padding:30px}
+.christmas-page a:focus-visible,.christmas-page button:focus-visible,.christmas-page summary:focus-visible{outline:2px solid var(--aqua);outline-offset:4px}.skip-link{position:absolute;left:12px;top:-80px;background:#fff;color:#000!important;padding:12px;z-index:10}.skip-link:focus{top:12px}
+@media(max-width:780px){.xmas-wrap{width:calc(100% - 34px)}.xmas-hero{min-height:0;background-position:65% center}.xmas-hero:before{background:linear-gradient(180deg,#190914ee 0%,#170a17b9 57%,#09070c99 100%)}.xmas-hero .xmas-wrap{grid-template-columns:1fr;padding:28px 0 52px;gap:30px}.xmas-book{width:min(65%,300px)}.xmas-split{grid-template-columns:1fr}.xmas-art img{max-height:530px;object-fit:cover}.xmas-memory{min-height:420px}.xmas-memory:before{background:#170a13c9}.xmas-cards{grid-template-columns:1fr}.xmas-gallery{grid-template-columns:repeat(2,1fr)}.xmas-gallery figure:last-child{grid-column:1/-1}.xmas-gallery figure:last-child img{aspect-ratio:2/1}.xmas-ribbon .xmas-wrap{gap:4px}.xmas-ribbon span{font-size:15px}.xmas-ribbon span+span{padding-left:5px}.xmas-section{padding:46px 0}.xmas-card img{height:150px}.xmas-breadcrumb{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.xmas-book{animation:none;transform:none}.xmas-snow,.xmas-pause{display:none}}
+.christmas-page.motion-paused .xmas-book{animation-play-state:paused}
+.xmas-hero{background-position:center;min-height: min(720px, 85vw)}
+.xmas-hero:before{background:linear-gradient(90deg,#210710ee 0%,#230a16bf 31%,#13091255 54%,transparent 82%),linear-gradient(0deg,#0b080d 0%,transparent 23%)}
+.xmas-hero .xmas-wrap{grid-template-columns:minmax(0,1.1fr) minmax(230px,.65fr) minmax(40px,.30fr);gap:clamp(22px,3vw,46px);width:min(1340px,calc(100% - 80px))}
+.xmas-book{width:min(100%,310px)}
+.xmas-props{min-height:470px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#7a134330,transparent 69%)}
+.xmas-props img{position:absolute;object-fit:contain;filter:drop-shadow(0 12px 22px #0009)}
+.xmas-props .xmas-branches{width:77%;height:auto;right:-8%;top:-9%;filter:drop-shadow(0 10px 12px #0008);z-index:-1}
+.xmas-props .xmas-ornament{width:79%;height:auto;top:0;left:4%;transform-origin:50% 1%;animation:ornament 8s ease-in-out infinite}
+.xmas-props .xmas-envelope{width:42%;height:auto;bottom:-2%;right:0;animation:letterfloat 7s ease-in-out infinite}
+@keyframes ornament{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes letterfloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-10px) rotate(-3deg)}}
+.xmas-final{isolation:isolate;position:relative;overflow:hidden}
+.xmas-final-branches{position:absolute;z-index:-1;right:-3%;top:-6%;width:min(33%,400px);height:auto;opacity:.65;pointer-events:none}
+.christmas-page.motion-paused .xmas-props img{animation-play-state:paused}
+@media(max-width:780px){.xmas-hero{min-height:0;background-position:65% center}.xmas-hero .xmas-wrap{width:calc(100% - 34px);grid-template-columns:1fr}.xmas-hero:before{background:linear-gradient(180deg,#190914ed 0%,#170a17be 60%,#09070c69 100%)}.xmas-book{width:min(65%,300px)}.xmas-props{min-height:380px;height:min(100vw,520px)}.xmas-props .xmas-branches{right:-1%;width:64%}.xmas-props .xmas-ornament{width:80%;height:95%;left:0;top:0}.xmas-props .xmas-envelope{width:47%;bottom:0;right:0}.xmas-final-branches{opacity:.23;width:55%}}
+@media(prefers-reduced-motion:reduce){.xmas-props img{animation:none}}
