@@ -1,0 +1,42 @@
+/* Larson's independent Christmas vignette; no previous scenes are changed. */
+.christmas-page .xmas-larson{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(650px,62vw,960px);display:grid;align-items:center;background:#180713;border-block:1px solid #edc9d122;scroll-margin-top:12px}
+.larson-street{position:absolute;inset:0;z-index:0;background:url('/assets/christmas/larson-street.webp') center bottom/cover no-repeat}
+.xmas-larson:before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#100610ed 0%,#210916c2 25%,#1e09144a 48%,transparent 69%),linear-gradient(0deg,#1006107a 0%,transparent 17%);pointer-events:none}
+.larson-planet{position:absolute;z-index:1;top:-15%;right:24%;width:clamp(285px,40vw,650px);height:auto;filter:drop-shadow(0 0 25px #70fff969);opacity:.94;animation:larson-planet-drift 15s ease-in-out infinite alternate;pointer-events:none}
+.larson-lamp{position:absolute;pointer-events:none;height:auto;object-fit:contain;filter:drop-shadow(0 0 14px #f3fdff42)}
+.larson-lamp-back{z-index:1;right:1%;bottom:9%;width:clamp(105px,12.7vw,219px);opacity:.98}
+.larson-lamp-front{z-index:6;left:-4%;bottom:-19%;width:clamp(110px,15vw,245px);filter:drop-shadow(0 0 20px #fff7);opacity:.92}
+.larson-lamp-glow{position:absolute;right:-1%;top:8%;z-index:3;width:30%;height:42%;background:radial-gradient(ellipse at 80% 35%,#f3fcff66 0%,#e7f5ff28 22%,transparent 64%);mix-blend-mode:screen;animation:larson-lamp-glimmer 4.5s ease-in-out infinite alternate;pointer-events:none}
+.larson-shadow{position:absolute;z-index:3;right:8%;bottom:4%;width:48%;height:9%;background:radial-gradient(ellipse,#100716ab 2%,#1c172b65 45%,transparent 73%);filter:blur(8px);pointer-events:none}
+.larson-cat{position:absolute;right:6%;bottom:3%;z-index:4;width:48%;height:91%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 17px #08071193) drop-shadow(-4px -1px 5px #fcfcff25);transform-origin:50% 100%;transform:scaleX(-1);animation:larson-breath 7s ease-in-out infinite;pointer-events:none}
+.xmas-larson .xmas-snow{z-index:5}
+.larson-wind{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+.xmas-larson .larson-wrap{z-index:8;display:block;pointer-events:none;padding:65px 0 90px}
+.larson-copy{width:min(48%,520px);margin-left:clamp(0px,5vw,78px);text-shadow:0 3px 17px #08040ce0}
+.christmas-page #larson-title{font-size:clamp(68px,10vw,144px);font-style:italic;letter-spacing:-.055em;line-height:.93;margin:18px 0 23px;color:#fff}
+.larson-copy .larson-subtitle{font:italic clamp(22px,2.4vw,34px)/1.25 var(--serif);color:#fff;margin:0 0 16px;max-width:400px}
+.larson-copy p:last-child{font-size:clamp(15px,1.35vw,18px);line-height:1.65;max-width:440px;color:#f5edf2;margin:0}
+.xmas-larson .xmas-pause{z-index:10}
+@keyframes larson-breath{0%,100%{transform:scale(-1,1)}50%{transform:scale(-1.012,1.019)}}
+@keyframes larson-planet-drift{0%{transform:translate(-1%,0) rotate(-3deg)}100%{transform:translate(1%,5%) rotate(2deg)}}
+@keyframes larson-lamp-glimmer{0%{opacity:.66}100%{opacity:1}}
+.xmas-larson:not(.scene-active) .larson-cat,.xmas-larson:not(.scene-active) .larson-planet,.xmas-larson:not(.scene-active) .larson-lamp-glow,body.motion-paused .xmas-larson .larson-cat,body.motion-paused .xmas-larson .larson-planet,body.motion-paused .xmas-larson .larson-lamp-glow{animation-play-state:paused}
+@media(max-width:780px){
+ .christmas-page .xmas-larson{display:block;min-height:clamp(745px,185vw,1040px)}
+ .larson-street{background-position:68% bottom}
+ .xmas-larson:before{background:linear-gradient(180deg,#190916e8 0%,#1b0914bd 27%,transparent 54%,#10061044 100%)}
+ .xmas-larson .larson-wrap{padding:40px 0 0;width:calc(100% - 42px)}
+ .larson-copy{width:100%;margin:0;text-align:center}
+ .christmas-page #larson-title{font-size:clamp(64px,16vw,105px);margin:13px 0 14px}
+ .larson-copy .larson-subtitle,.larson-copy p:last-child{margin-inline:auto}
+ .larson-copy .larson-subtitle{font-size:22px;margin-bottom:11px}
+ .larson-copy p:last-child{font-size:14px;max-width:460px}
+ .larson-planet{width:70%;right:16%;top:34%;opacity:.89}
+ .larson-cat{width:91%;height:59%;right:1.5%;bottom:2%}
+ .larson-lamp-back{right:-4%;width:25%;bottom:13%}
+ .larson-lamp-front{left:-10%;bottom:-2%;width:25%}
+ .larson-shadow{right:5%;width:92%;bottom:3%}
+ .larson-lamp-glow{top:46%;width:45%}
+ .xmas-larson .xmas-pause{bottom:9px;right:9px;font-size:11px;padding:5px 8px}
+}
+@media(prefers-reduced-motion:reduce){.xmas-larson .larson-cat,.xmas-larson .larson-planet,.xmas-larson .larson-lamp-glow{animation:none}.larson-wind{display:none}}
