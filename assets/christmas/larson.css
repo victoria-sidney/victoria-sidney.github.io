@@ -1,5 +1,5 @@
 /* Larson's independent Christmas vignette; no previous scenes are changed. */
-.christmas-page .xmas-larson{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(650px,62vw,960px);display:grid;align-items:center;background:#180713;border-block:1px solid #edc9d122;scroll-margin-top:12px}
+.christmas-page .xmas-larson{position:relative;isolation:isolate;overflow:clip;min-height:clamp(650px,62vw,960px);display:grid;align-items:center;background:#180713;border-block:1px solid #edc9d122;scroll-margin-top:12px}
 .larson-street{position:absolute;inset:0;z-index:0;background:url('/assets/christmas/larson-street.webp') center bottom/cover no-repeat}
 .xmas-larson:before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#100610ed 0%,#210916c2 25%,#1e09144a 48%,transparent 69%),linear-gradient(0deg,#1006107a 0%,transparent 17%);pointer-events:none}
 .larson-planet{position:absolute;z-index:1;top:-15%;right:24%;width:clamp(285px,40vw,650px);height:auto;filter:drop-shadow(0 0 25px #70fff969);opacity:.94;animation:larson-planet-drift 15s ease-in-out infinite alternate;pointer-events:none}
