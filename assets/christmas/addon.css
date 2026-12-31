@@ -1,0 +1,37 @@
+/* Additional scenes only — existing page styles and animations remain unchanged. */
+.xmas-props .xmas-ornament.xmas-author-ornament{height:107%;width:auto;max-width:89%;left:5%;top:-5%;object-fit:contain;object-position:top center}
+.xmas-forest{position:relative;isolation:isolate;overflow:hidden;background:#09080d;min-height:clamp(450px,55vw,790px);display:grid;align-items:end}
+.xmas-forest-art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%;display:block}
+.xmas-forest:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#09060bda 0%,#190c17a0 28%,transparent 62%),linear-gradient(0deg,#100911d6 0%,transparent 42%)}
+.xmas-forest .xmas-wrap{position:relative;z-index:3;padding:0 0 clamp(35px,6vw,85px);margin-inline:auto;margin-block:auto 0}
+.xmas-forest .xmas-wrap>div{max-width:min(560px,52%)}
+.xmas-forest h2{font-size:clamp(32px,4.5vw,64px);text-shadow:0 2px 22px #000b}
+.xmas-forest p:not(.xmas-eyebrow){font-size:clamp(16px,1.55vw,20px);color:#fff;text-shadow:0 1px 12px #000}
+.xmas-forest canvas{z-index:2}
+.xmas-forest .xmas-pause{z-index:4}
+.xmas-craft-gallery{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#66162f 0%,#270d1b 41%,#10090f 78%);padding:clamp(45px,6vw,80px) 0 65px;text-align:center}
+.xmas-craft-gallery:before{content:'';position:absolute;pointer-events:none;inset:0;z-index:-1;background:linear-gradient(0deg,#08080cbb,#240c1700 30%)}
+.xmas-craft-gallery .xmas-craft-decor{width:min(28%,390px);position:absolute;top:-6%;right:-4%;opacity:.78;pointer-events:none;z-index:1;mask-image:linear-gradient(180deg,transparent,#000 16%)}
+.xmas-craft-gallery .xmas-craft-intro{max-width:840px;margin:0 auto 30px;position:relative;z-index:2}
+.xmas-craft-gallery .xmas-craft-intro p{color:#f6e9ee;margin-inline:auto;max-width:70ch}
+.xmas-craft-stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.8vw,24px);position:relative;z-index:2;padding:20px 0 0;isolation:isolate}
+.xmas-craft-stage:before{content:'';position:absolute;z-index:-1;left:-8%;right:-8%;bottom:52px;height:38%;border-radius:50%;background:radial-gradient(ellipse at center,#f8fdff25 0%,#bfbac655 26%,#f4f5ff19 45%,transparent 71%);filter:blur(22px)}
+.xmas-craft-piece{position:relative;margin:0;display:grid;grid-template-rows:minmax(180px,23vw) auto;align-items:center;min-width:0}
+.xmas-craft-piece img{width:100%;height:100%;max-height:330px;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 12px 14px #0009) drop-shadow(0 0 14px #f7fdff18);transition:transform .45s ease,filter .45s ease}
+.xmas-craft-piece:hover img{transform:translateY(-9px) rotate(-1.5deg);filter:drop-shadow(0 22px 16px #000b) drop-shadow(0 0 18px #fffffe38)}
+.xmas-craft-piece figcaption{padding:16px 6px 0;font:italic clamp(16px,1.8vw,24px)/1.2 var(--serif);color:#fff;text-shadow:0 2px 10px #000}
+.xmas-craft-gallery .xmas-actions{justify-content:center;margin:38px auto 0;position:relative;z-index:3}
+.xmas-craft-gallery canvas{z-index:2}
+@media(max-width:780px){
+ .xmas-props .xmas-ornament.xmas-author-ornament{height:100%;width:auto;max-width:90%;top:0;left:0}
+ .xmas-forest{min-height:clamp(510px,116vw,690px)}
+ .xmas-forest-art{object-position:67% center}
+ .xmas-forest:before{background:linear-gradient(0deg,#100712f0 0%,#150a14bd 25%,transparent 72%)}
+ .xmas-forest .xmas-wrap>div{max-width:95%}
+ .xmas-forest .xmas-wrap{padding-bottom:55px}
+ .xmas-craft-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+ .xmas-craft-piece{grid-template-rows:clamp(180px,48vw,300px) auto}
+ .xmas-craft-gallery .xmas-craft-decor{opacity:.24;width:50%}
+ .xmas-craft-stage:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){.xmas-craft-piece img{transition:none}.xmas-craft-piece:hover img{transform:none}}
