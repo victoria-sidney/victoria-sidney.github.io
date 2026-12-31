@@ -1,0 +1,23 @@
+/* Further Christmas scenes only; prior design is untouched. */
+.xmas-magic-scene{position:relative;isolation:isolate;background:#0d0910;overflow:hidden;padding-top:clamp(38px,5vw,70px)}
+.xmas-magic-heading{text-align:center;margin-inline:auto;padding-bottom:clamp(21px,3vw,40px)}
+.xmas-magic-heading p:not(.xmas-eyebrow){color:#e7dbe1;margin:0 auto;max-width:720px;font-size:clamp(16px,1.55vw,19px)}
+.xmas-magic-stage{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/9;background:#170a12}
+.xmas-magic-stage .xmas-magic-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.xmas-magic-stage canvas.xmas-snow{z-index:3}
+.xmas-magic-stage .xmas-pause{z-index:6}
+.xmas-magic-stage:after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(0deg,#0c080e77 0%,transparent 12%)}
+.xmas-cookie-stage{--cookie-origin-x:53%;--cookie-origin-y:66%}
+.xmas-cookie-particle{position:absolute;z-index:2;left:var(--cookie-origin-x);top:var(--cookie-origin-y);width:clamp(22px,6.5vw,106px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 6px #0008) drop-shadow(0 0 11px #d9f6ff71);animation:cookie-flight 10.5s linear infinite;animation-delay:var(--delay);transform-origin:50% 50%;will-change:transform,opacity}
+.xmas-cookie-particle:nth-of-type(2){--delay:-1.4s;--dx:-22vw;--rise:-25vw;--turn:270deg}
+.xmas-cookie-particle:nth-of-type(3){--delay:-5.2s;--dx:12vw;--rise:-31vw;--turn:-290deg}
+.xmas-cookie-particle:nth-of-type(4){--delay:-8.2s;--dx:-13vw;--rise:-21vw;--turn:196deg}
+@keyframes cookie-flight{0%{opacity:0;transform:translate(-50%,-50%) scale(.58) rotate(-20deg)}7%{opacity:1}30%{opacity:1;transform:translate(calc(-50% + var(--dx)*.35),calc(-50% + var(--rise)*.82)) scale(.85) rotate(calc(var(--turn)*.5))}63%{opacity:1;transform:translate(calc(-50% + var(--dx)*.85),calc(-50% + var(--rise))) scale(1.1) rotate(var(--turn))}89%{opacity:.92;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--rise)*.16)) scale(.9) rotate(calc(var(--turn)*1.35))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)*1.1),18%) scale(.55) rotate(calc(var(--turn)*1.6))}}
+.xmas-magic-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.xmas-campfire-stage{--ember-x:64%;--ember-y:77%}
+.xmas-fire-glow{position:absolute;z-index:2;left:var(--ember-x);top:var(--ember-y);width:clamp(110px,23vw,365px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#ffc06b32 0%,#ffb35823 26%,#ff812813 52%,transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:fire-glimmer 1.65s ease-in-out infinite alternate}
+@keyframes fire-glimmer{0%{opacity:.48;transform:translate(-50%,-50%) scale(.8)}30%{opacity:.95}70%{opacity:.63}100%{opacity:1;transform:translate(-50%,-50%) scale(1.13)}}
+.xmas-magic-stage:not(.scene-active) .xmas-cookie-particle,.xmas-magic-stage:not(.scene-active) .xmas-fire-glow{animation-play-state:paused}
+.christmas-page.motion-paused .xmas-cookie-particle,.christmas-page.motion-paused .xmas-fire-glow{animation-play-state:paused}
+@media(max-width:780px){.xmas-magic-stage{aspect-ratio:16/9}.xmas-cookie-particle{width:8vw}.xmas-magic-stage .xmas-pause{font-size:10px;padding:5px 8px;bottom:7px;right:7px}.xmas-magic-scene{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){.xmas-cookie-particle,.xmas-fire-glow,.xmas-magic-fx{display:none;animation:none}}
