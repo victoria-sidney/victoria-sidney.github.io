@@ -1,0 +1,1 @@
+(()=>{const scene=document.querySelector('.rp-window-scene');if(!scene)return;if(!('IntersectionObserver' in window)){scene.classList.add('window-in-view');return}const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){scene.classList.add('window-in-view');io.disconnect()}},{threshold:.22});io.observe(scene)})();
