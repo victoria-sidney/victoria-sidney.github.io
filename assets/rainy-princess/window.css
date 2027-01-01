@@ -37,3 +37,13 @@
 .rp-window-curtain{width:44%;top:1%;bottom:0;background-size:240% 180%;background-position-y:100%}
 .rp-window-curtain.left{left:-17%;background-position:0 100%}.rp-window-curtain.right{right:-17%;background-position:100% 100%}
 @media(max-width:760px){.rp-window-curtain{width:48%}.rp-window-curtain.left{left:-19%}.rp-window-curtain.right{right:-19%}.rp-window-cherry{top:0;aspect-ratio:1536/455}}
+
+/* A little breathing room before and after the opening window. */
+.rp-window-breath{height:clamp(50px,5.4vw,100px);position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 28% 30%,#3d747370,transparent 46%),linear-gradient(100deg,#153f48,#24595b 48%,#102e3b);color:#fff3ce;border-block:1px solid #d6bd8370}
+.rp-window-breath.after{background:radial-gradient(ellipse at 72% 60%,#528b7980,transparent 44%),linear-gradient(100deg,#102f38,#21575b 54%,#123b43)}
+.rp-breath-trails{position:absolute;inset:0;width:100%;height:100%;color:#e8c981;opacity:.58;stroke-width:.9;filter:drop-shadow(0 0 4px #fff9c366);animation:rp-breath-wave 7s ease-in-out infinite alternate}
+.rp-breath-seed{position:absolute;display:block;width:clamp(23px,4.2vw,60px);color:#fff8e1;filter:drop-shadow(0 0 6px #fff4bd80);transform-origin:50% 70%;animation:rp-breath-air 5s ease-in-out infinite alternate;z-index:2}.rp-breath-seed svg{display:block;width:100%;height:auto}.rp-breath-seed.s1{left:6%;top:10%;animation-delay:-1s;scale:.62}.rp-breath-seed.s2{left:21%;top:22%;animation-delay:-2.3s;scale:.83}.rp-breath-seed.s3{left:35%;top:5%;animation-delay:-3.1s;scale:.6}.rp-breath-seed.s4{left:48%;top:4%;animation-delay:-1.7s}.rp-breath-seed.s5{left:62%;top:25%;animation-delay:-4s;scale:.76}.rp-breath-seed.s6{left:77%;top:8%;animation-delay:-2.4s;scale:.58}.rp-breath-seed.s7{left:90%;top:16%;animation-delay:-.5s;scale:.85}
+.rp-breath-glow{position:absolute;inset:-30% -10%;background:radial-gradient(ellipse at 35% 48%,#f0e4b92b,transparent 25%),radial-gradient(ellipse at 70% 50%,#eefbf32c,transparent 30%);filter:blur(8px);animation:rp-breath-mist 9s ease-in-out infinite alternate}
+@keyframes rp-breath-air{from{transform:translate(-10px,4px) rotate(-22deg)}to{transform:translate(18px,-7px) rotate(23deg)}}@keyframes rp-breath-wave{from{transform:translateY(-4%)}to{transform:translateY(4%)}}@keyframes rp-breath-mist{from{transform:translateX(-9%);opacity:.55}to{transform:translateX(12%);opacity:.95}}
+.rp-pause-all .rp-window-breath *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.rp-window-breath *{animation:none!important}}
