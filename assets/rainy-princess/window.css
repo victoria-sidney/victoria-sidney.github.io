@@ -47,3 +47,10 @@
 @keyframes rp-breath-air{from{transform:translate(-10px,4px) rotate(-22deg)}to{transform:translate(18px,-7px) rotate(23deg)}}@keyframes rp-breath-wave{from{transform:translateY(-4%)}to{transform:translateY(4%)}}@keyframes rp-breath-mist{from{transform:translateX(-9%);opacity:.55}to{transform:translateX(12%);opacity:.95}}
 .rp-pause-all .rp-window-breath *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.rp-window-breath *{animation:none!important}}
+
+/* Keep the artwork intact while giving native scrolling priority. */
+.rp-motion-off,.rp-motion-off *,.rp-motion-off *::before,.rp-motion-off *::after{animation-play-state:paused!important}
+.rp-scrolling .rainy-page main *,.rp-scrolling .rainy-page main *::before,.rp-scrolling .rainy-page main *::after{animation-play-state:paused!important}
+.rp-effects,.rp-window-leaves,.rp-window-curtain,.rp-alive-stage,.rp-window-breath{overflow-anchor:none}
+.rp-alive-stage,.rp-window-aperture,.rp-veranda-artwork,.rp-window-breath{contain:layout paint}
+.rp-motion-off .rp-alive-flight,.rp-motion-off .rp-giant-plant,.rp-motion-off .rp-insect-flight,.rp-motion-off .rp-insect,.rp-motion-off .rp-window-leaf,.rp-motion-off .rp-window-curtain{will-change:auto}
